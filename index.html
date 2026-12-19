@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Lorien - Study Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <button class="brand" aria-label="Lorien home">
+        <span class="brand-mark">L</span>
+        <span>Lorien</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="workspace">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>
+          <span>Workspace</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v16M8 7h7M8 11h7"/></svg>
+          <span>My library</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+          <span>Progress</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="themeButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 12 3z"/></svg>
+          <span>Dark mode</span>
+        </button>
+        <button class="profile">
+          <span class="avatar">AC</span>
+          <span class="profile-copy">
+            <strong>Alex Correa</strong>
+            <small>UTG Student</small>
+          </span>
+          <span class="chevron">⌄</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <p class="eyebrow">STUDY WORKSPACE</p>
+          <h1 id="pageTitle">Good morning, Alex</h1>
+        </div>
+        <button class="upload-main" id="openUpload">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></svg>
+          <span>Upload material</span>
+        </button>
+      </header>
+
+      <section class="content" id="workspaceView">
+        <div class="toolbar">
+          <div>
+            <p class="section-kicker">CURRENT COURSE</p>
+            <h2>Introduction to Biology</h2>
+          </div>
+          <div class="toolbar-actions">
+            <button class="icon-button" id="highlightButton" title="Highlight selected text">
+              <svg viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H5v-6l9-9zM12 6l6 6M3 21h18"/></svg>
+            </button>
+            <button class="generate-button" id="generateButton">
+              <svg viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3zm7 13 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg>
+              Generate notes
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="material-card">
+            <div class="card-header">
+              <div class="file-meta">
+                <span class="file-icon">PDF</span>
+                <div>
+                  <h3 id="materialTitle">Cell Biology — Lecture 06</h3>
+                  <p id="materialMeta">32 pages · Uploaded 2 hours ago</p>
+                </div>
+              </div>
+              <button class="dots-button" aria-label="More options">•••</button>
+            </div>
+
+            <article class="document" id="documentText">
+              <p class="document-label">LECTURE 06</p>
+              <h2>Cellular Respiration</h2>
+              <p class="lead">The process by which cells convert nutrients into usable energy</p>
+
+              <div class="document-section">
+                <h3>Overview</h3>
+                <p>Cellular respiration is a metabolic process that converts glucose and oxygen into ATP, carbon dioxide, and water. It occurs in three main stages: glycolysis, the Krebs cycle, and oxidative phosphorylation.</p>
+              </div>
+
+              <div class="document-section">
+                <h3>Glycolysis</h3>
+                <p>Glycolysis takes place in the cytoplasm and breaks down one molecule of glucose into two molecules of pyruvate. This process produces two ATP molecules and two NADH molecules.</p>
+              </div>
+
+              <div class="document-section">
+                <h3>Krebs Cycle</h3>
+                <p>Also known as the citric acid cycle, this stage occurs in the mitochondrial matrix. It oxidizes acetyl-CoA and produces NADH, FADH₂, ATP, and carbon dioxide.</p>
+              </div>
+
+              <div class="document-section">
+                <h3>Electron Transport Chain</h3>
+                <p>Located in the inner mitochondrial membrane, the electron transport chain uses electrons from NADH and FADH₂ to pump protons across the membrane. ATP synthase then produces ATP through chemiosmosis.</p>
+              </div>
+            </article>
+          </section>
+
+          <aside class="study-panel">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="notes" role="tab">My notes</button>
+              <button class="tab" data-tab="audio" role="tab">Audio</button>
+            </div>
+
+            <div class="tab-content active" id="notesTab">
+              <div class="note-input-wrap">
+                <textarea id="noteInput" placeholder="Write a note..." aria-label="Write a note"></textarea>
+                <button id="addNoteButton" aria-label="Add note">+</button>
+              </div>
+              <div class="notes-list" id="notesList"></div>
+              <div class="empty-note" id="emptyNote">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zm4 5h6M9 12h6M9 16h4"/></svg>
+                </div>
+                <strong>No notes yet</strong>
+                <p>Add a note or highlight text from the lecture.</p>
+              </div>
+            </div>
+
+            <div class="tab-content" id="audioTab">
+              <div class="audio-player">
+                <div class="audio-art">
+                  <div class="audio-rings"></div>
+                  <button class="play-button" id="playButton" aria-label="Play lecture">
+                    <svg class="play-icon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5z"/></svg>
+                  </button>
+                </div>
+                <div class="track-info">
+                  <strong>Lecture audio</strong>
+                  <p id="audioStatus">Ready to play</p>
+                </div>
+                <div class="progress-track"><span id="audioProgress"></span></div>
+                  <label class="voice-picker">
+                    <span>Voice</span>
+                    <select id="voiceSelect" aria-label="Choose lecture voice">
+                      <option value="">Browser default</option>
+                    </select>
+                  </label>
+                <div class="speed-row">
+                  <button class="speed-button" data-speed="0.75">0.75×</button>
+                  <button class="speed-button active" data-speed="1">1×</button>
+                  <button class="speed-button" data-speed="1.25">1.25×</button>
+                  <button class="speed-button" data-speed="1.5">1.5×</button>
+                </div>
+              </div>
+              <p class="audio-tip">Audio is generated in your browser from the lecture text.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="library-view" id="libraryView" hidden>
+        <div class="empty-library">
+          <h2>Your library</h2>
+          <p>Uploaded materials and generated study sets will appear here.</p>
+          <button class="generate-button" id="libraryUpload">Upload material</button>
+        </div>
+      </section>
+
+      <section class="progress-view" id="progressView" hidden>
+        <div class="progress-heading">
+          <h2>Learning progress</h2>
+          <p>Track your study activity</p>
+        </div>
+        <div class="progress-cards">
+          <article><span>Lectures</span><strong id="lectureCount">1</strong></article>
+          <article><span>Highlights</span><strong id="highlightCount">0</strong></article>
+          <article><span>Notes</span><strong id="noteCount">0</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="uploadModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <button class="modal-close" id="closeUpload" aria-label="Close">×</button>
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></svg>
+        </div>
+        <h2 id="uploadTitle">Upload lecture material</h2>
+        <p>PDF, DOCX, PPTX, TXT or an image</p>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.txt,.jpg,.jpeg,.png,.webp" multiple />
+          <strong>Choose a file</strong>
+          <span>or add pictures and drag and drop them here</span>
+        </label>
+        <div class="modal-actions">
+          <button class="cancel-button" id="cancelUpload">Cancel</button>
+          <button class="generate-button" id="confirmUpload">Upload</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
