@@ -435,13 +435,23 @@ $$(".nav-item[data-view]").forEach((item) => {
     $("#workspaceView").hidden = view !== "workspace";
     $("#libraryView").hidden = view !== "library";
     $("#progressView").hidden = view !== "progress";
-    $("#pageTitle").textContent = view === "library" ? "My library" : view === "progress" ? "Learning progress" : "Good morning, Alex";
+    $("#pageTitle").textContent = view === "library" ? "My courses" : view === "progress" ? "Learning progress" : "Good morning, Alex";
     $("#menuButton").closest?.(".sidebar");
     $("#menuButton");
     $(".sidebar").classList.remove("open");
   });
 });
 
+$(".continue-action").addEventListener("click", () => {
+  $('.nav-item[data-view="workspace"]').click();
+});
+
+$(".exam-action").addEventListener("click", () => {
+  showToast("Exam registration opened");
+});
+
+$("#chooseCourseButton").addEventListener("click", openUpload);
+$("#viewAllCourses").addEventListener("click", () => showToast("Showing all courses"));
 $("#menuButton").addEventListener("click", () => $(".sidebar").classList.toggle("open"));
 
 $("#themeButton").addEventListener("click", () => {

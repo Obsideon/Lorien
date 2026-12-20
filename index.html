@@ -24,7 +24,7 @@
         </button>
         <button class="nav-item" data-view="library">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v16M8 7h7M8 11h7"/></svg>
-          <span>My library</span>
+          <span>My courses</span>
         </button>
         <button class="nav-item" data-view="progress">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
@@ -174,10 +174,48 @@
       </section>
 
       <section class="library-view" id="libraryView" hidden>
-        <div class="empty-library">
-          <h2>Your library</h2>
-          <p>Uploaded materials and generated study sets will appear here.</p>
-          <button class="generate-button" id="libraryUpload">Upload material</button>
+        <div class="courses-heading">
+          <h2>My courses</h2>
+          <button class="view-all-button" id="viewAllCourses">view all</button>
+        </div>
+        <div class="courses-grid">
+          <article class="course-card">
+            <div class="course-art chemistry-art" aria-label="Chemistry equipment illustration">
+              <div class="lab-shelf">
+                <span class="flask flask-a"></span>
+                <span class="flask flask-b"></span>
+                <span class="flask flask-c"></span>
+                <span class="beaker beaker-a"></span>
+                <span class="beaker beaker-b"></span>
+              </div>
+              <span class="lab-table"></span>
+            </div>
+            <h3>Chemistry<br>Fundamentals</h3>
+            <button class="course-action continue-action">Continue learning <span>›</span></button>
+          </article>
+
+          <article class="course-card">
+            <div class="course-art business-art" aria-label="Business planning illustration">
+              <div class="desk-board">
+                <div class="business-paper"></div>
+                <div class="business-phone"></div>
+                <span class="business-pencil"></span>
+              </div>
+              <span class="desk-edge"></span>
+            </div>
+            <h3>Business<br>Administration</h3>
+            <button class="course-action exam-action">Register for exam</button>
+          </article>
+
+          <button class="choose-course-card" id="chooseCourseButton" aria-label="Choose course">
+            <span class="plus-mark">+</span>
+            <span>Choose course</span>
+          </button>
+
+          <button class="choose-course-card" id="libraryUpload" aria-label="Upload course material">
+            <span class="plus-mark">+</span>
+            <span>Choose course</span>
+          </button>
         </div>
       </section>
 
