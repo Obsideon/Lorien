@@ -1,0 +1,26 @@
+import { ArrowRight, AudioLines, Bot, BookOpen, Clock3, FileText, TrendingUp } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const actions=[
+  {to:"/assistant",label:"Ask Lorien",sub:"AI Study Assistant",icon:Bot,color:"bg-violet-100 text-violet-600"},
+  {to:"/library",label:"Upload material",sub:"Personal Library",icon:BookOpen,color:"bg-blue-100 text-blue-600"},
+  {to:"/summaries",label:"Summarize",sub:"Lecture Summaries",icon:FileText,color:"bg-fuchsia-100 text-fuchsia-600"},
+  {to:"/audio",label:"Listen & learn",sub:"Audio Learning",icon:AudioLines,color:"bg-emerald-100 text-emerald-600"},
+];
+
+export function Dashboard() {
+  return (
+    <div className="space-y-7">
+      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-bold text-violet-600">Tuesday, 29 December</p><h1 className="mt-1 text-3xl font-black tracking-tight text-slate-950 dark:text-white">Good morning, Alexander.</h1><p className="mt-2 text-slate-600 dark:text-slate-300">Ready to make progress? Your academic workspace is waiting.</p></div><button className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/20">Start study session</button></div>
+      <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-700 via-violet-600 to-fuchsia-500 p-7 text-white shadow-xl shadow-violet-500/15"><div className="absolute -right-10 -top-16 size-48 rounded-full bg-white/10"/><p className="text-sm font-bold opacity-80">Weekly study progress</p><p className="mt-2 text-4xl font-black">72%</p><div className="mt-6 h-2.5 rounded-full bg-white/25"><div className="h-2.5 w-[72%] rounded-full bg-white"/></div><div className="mt-3 flex justify-between text-xs font-bold opacity-80"><span>8h 24m studied</span><span>Goal: 12 hours</span></div></div>
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center justify-between"><div><p className="text-sm font-bold text-slate-500">Study streak</p><p className="mt-1 text-3xl font-black text-slate-950 dark:text-white">12 days</p></div><div className="grid size-12 place-items-center rounded-2xl bg-amber-100 text-amber-600"><TrendingUp/></div></div><p className="mt-5 text-sm leading-6 text-slate-600 dark:text-slate-300">You're on your longest streak. Keep it going with a short review today.</p></div>
+      </div>
+      <section><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-black text-slate-950 dark:text-white">Quick access</h2><span className="text-sm font-bold text-violet-600">Your learning tools</span></div><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{actions.map(({to,label,sub,icon:Icon,color})=> <Link key={to} to={to} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"><div className={`grid size-11 place-items-center rounded-xl ${color}`}><Icon size={21}/></div><p className="mt-4 font-extrabold text-slate-900 dark:text-white">{label}</p><p className="mt-1 text-xs font-semibold text-slate-500">{sub}</p><ArrowRight size={17} className="mt-4 text-violet-500 transition group-hover:translate-x-1"/></Link>)}</div></section>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center justify-between"><h2 className="text-xl font-black text-slate-950 dark:text-white">Recently accessed</h2><Link to="/library" className="text-sm font-bold text-violet-600">View library</Link></div><div className="mt-5 space-y-3">{["Development Studies — Lecture 8","Constitutional Law — Revision Notes","UTG Past Paper — 2024"].map((x,i)=><div key={x} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-950"><div className="grid size-10 place-items-center rounded-xl bg-violet-100 text-violet-600"><FileText size={18}/></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-slate-800 dark:text-white">{x}</p><p className="mt-1 text-xs text-slate-500">{i===0?"Opened 18 minutes ago":i===1?"Opened yesterday":"Opened 3 days ago"}</p></div></div>)}</div></section>
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center justify-between"><h2 className="text-xl font-black text-slate-950 dark:text-white">Upcoming</h2><Clock3 size={20} className="text-violet-500"/></div><div className="mt-5 space-y-3"><div className="rounded-2xl border-l-4 border-violet-500 bg-violet-50 p-4 dark:bg-violet-950"><p className="font-extrabold text-slate-900 dark:text-white">Constitutional Law revision</p><p className="mt-1 text-sm text-slate-500">Today · 4:00 PM</p></div><div className="rounded-2xl border-l-4 border-fuchsia-500 bg-fuchsia-50 p-4 dark:bg-fuchsia-950"><p className="font-extrabold text-slate-900 dark:text-white">Development Studies quiz</p><p className="mt-1 text-sm text-slate-500">Tomorrow · 10:30 AM</p></div></div></section>
+      </div>
+    </div>
+  );
+}
